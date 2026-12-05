@@ -50,13 +50,30 @@ npm install
 npm run build
 ```
 
-7. Start the development server:
+7. Seed roles, permissions and the default administrator:
+
+```bash
+php artisan db:seed
+```
+
+8. Link storage for uploaded files:
+
+```bash
+php artisan storage:link
+```
+
+9. Start the development server:
 
 ```bash
 php artisan serve
 ```
 
 The application is available at `http://localhost:8000`.
+
+Default administrator account (change the password after first login):
+
+- Email: `admin@gym.test`
+- Password: `Admin@12345`
 
 ## Development
 
@@ -90,7 +107,7 @@ The system is being built in phases. Current status:
 
 - Phase 1: Project setup - complete
 - Phase 2: Database, migrations, models - complete
-- Phase 3: Authentication and roles
+- Phase 3: Authentication and roles - complete
 - Phase 4: Admin layout and dashboard
 - Phase 5: Members and memberships
 - Phase 6: Trainers and training packages

@@ -1,0 +1,55 @@
+@extends('layouts.auth')
+
+@section('title', 'Sign In')
+
+@section('content')
+    <div class="d-lg-none mb-4">
+        <div class="auth-brand-logo" style="color: var(--gym-text);">
+            <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
+            <span>GYM<span style="color: var(--gym-accent-dark);">CORE</span></span>
+        </div>
+    </div>
+
+    <h1 class="mb-1">Welcome back</h1>
+    <p class="auth-subtitle mb-4">Sign in to manage your gym operations.</p>
+
+    @if (session('status'))
+        <div class="alert alert-success py-2 small">{{ session('status') }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('login.attempt') }}" novalidate>
+        @csrf
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}"
+                   class="form-control @error('email') is-invalid @enderror"
+                   placeholder="you@example.com" required autofocus autocomplete="username">
+            @error('email')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <label for="password" class="form-label">Password</label>
+                <a href="{{ route('password.request') }}" class="small">Forgot password?</a>
+            </div>
+            <input id="password" type="password" name="password"
+                   class="form-control @error('password') is-invalid @enderror"
+                   placeholder="Enter your password" required autocomplete="current-password">
+            @error('password')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" name="remember" id="remember" value="1" @checked(old('remember'))>
+            <label class="form-check-label small" for="remember">Keep me signed in</label>
+        </div>
+
+        <button type="submit" class="btn btn-accent w-100 py-2">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+        </button>
+    </form>
+@endsection
