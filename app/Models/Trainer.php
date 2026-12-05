@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Trainer extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'trainer_code',
+        'full_name',
+        'email',
+        'phone',
+        'specialization',
+        'qualification',
+        'experience_years',
+        'salary',
+        'joining_date',
+        'photo',
+        'working_hours',
+        'bio',
+        'status',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'joining_date' => 'date',
+            'salary' => 'decimal:2',
+        ];
+    }
+
+    public function trainingPackages(): HasMany
+    {
+        return $this->hasMany(TrainingPackage::class);
+    }
+
+    public function memberPackages(): HasMany
+    {
+        return $this->hasMany(MemberTrainingPackage::class);
+    }
+
+    public function gymClasses(): HasMany
+    {
+        return $this->hasMany(GymClass::class);
+    }
+
+    public function dietPlans(): HasMany
+    {
+        return $this->hasMany(DietPlan::class);
+    }
+
+    public function attendance(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', 'active');
+    }
+}
