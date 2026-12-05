@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -50,11 +51,17 @@ class LoginController extends Controller
 
         $request->user()->forceFill(['last_login_at' => now()])->save();
 
+        ActivityLogger::log('login', $request->user(), 'Signed in to the system');
+
         return redirect()->intended(route('dashboard'));
     }
 
     public function logout(Request $request): RedirectResponse
     {
+        if ($request->user()) {
+            ActivityLogger::log('logout', $request->user(), 'Signed out of the system');
+        }
+
         Auth::logout();
 
         $request->session()->invalidate();

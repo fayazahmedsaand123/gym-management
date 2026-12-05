@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Http\Requests\UpdatePasswordRequest;
+use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -33,6 +34,8 @@ class ProfileController extends Controller
 
         $user->update($data);
 
+        ActivityLogger::log('profile.updated', $user, 'Updated profile information');
+
         return back()->with('status', 'Profile updated successfully.');
     }
 
@@ -41,6 +44,8 @@ class ProfileController extends Controller
         $request->user()->update([
             'password' => $request->string('password')->toString(),
         ]);
+
+        ActivityLogger::log('profile.password', $request->user(), 'Changed account password');
 
         return back()->with('status', 'Password changed successfully.');
     }

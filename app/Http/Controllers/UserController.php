@@ -6,6 +6,7 @@ use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -45,7 +46,9 @@ class UserController extends Controller
 
     public function store(StoreUserRequest $request): RedirectResponse
     {
-        User::create($request->validated());
+        $user = User::create($request->validated());
+
+        ActivityLogger::log('user.created', $user, "Created user {$user->name}");
 
         return redirect()->route('users.index')->with('status', 'User created successfully.');
     }
@@ -72,6 +75,8 @@ class UserController extends Controller
 
         $user->update($data);
 
+        ActivityLogger::log('user.updated', $user, "Updated user {$user->name}");
+
         return redirect()->route('users.index')->with('status', 'User updated successfully.');
     }
 
@@ -87,6 +92,8 @@ class UserController extends Controller
             'status' => $user->status === 'active' ? 'inactive' : 'active',
         ]);
 
+        ActivityLogger::log('user.status', $user, "Changed status for {$user->name} to {$user->status}");
+
         return back()->with('status', 'User status updated successfully.');
     }
 
@@ -101,6 +108,8 @@ class UserController extends Controller
         if ($user->hasRole('super-admin') && User::where('status', 'active')->whereHas('role', fn ($query) => $query->where('slug', 'super-admin'))->count() <= 1) {
             return back()->withErrors(['user' => 'The last active super admin cannot be deleted.']);
         }
+
+        ActivityLogger::log('user.deleted', $user, "Deleted user {$user->name}");
 
         $user->delete();
 

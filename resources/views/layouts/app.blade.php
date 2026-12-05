@@ -9,53 +9,7 @@
 </head>
 <body>
     <div class="app-shell">
-        <aside class="app-sidebar">
-            <a href="{{ route('dashboard') }}" class="brand">
-                <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
-                <span>GYM<span style="color: var(--gym-accent);">CORE</span></span>
-            </a>
-
-            <ul class="sidebar-nav">
-                <li class="sidebar-section">Main</li>
-                <li>
-                    <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                        <i class="bi bi-grid-1x2"></i> Dashboard
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('profile.edit') }}" class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                        <i class="bi bi-person-gear"></i> My Profile
-                    </a>
-                </li>
-
-                @can('permission', 'users.view')
-                    <li class="sidebar-section">Administration</li>
-                    <li>
-                        <a href="{{ route('users.index') }}" class="sidebar-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
-                            <i class="bi bi-people"></i> User Accounts
-                        </a>
-                    </li>
-                @endcan
-            </ul>
-
-            <div class="sidebar-user">
-                <div class="d-flex align-items-center gap-2 px-2 py-2">
-                    <span class="avatar-circle">
-                        @if (auth()->user()->avatar)
-                            <img src="{{ asset('storage/'.auth()->user()->avatar) }}" alt="{{ auth()->user()->name }}">
-                        @else
-                            {{ str(auth()->user()->name)->substr(0, 1)->upper() }}
-                        @endif
-                    </span>
-                    <div class="overflow-hidden">
-                        <div class="small fw-semibold text-white text-truncate">{{ auth()->user()->name }}</div>
-                        <div class="small text-truncate" style="color: var(--gym-sidebar-muted);">
-                            {{ auth()->user()->role?->name ?? 'No role' }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </aside>
+        @include('layouts.partials.sidebar')
 
         <div class="sidebar-backdrop"></div>
 
@@ -68,12 +22,43 @@
                 <div class="flex-grow-1 min-w-0">
                     <h1 class="page-title text-truncate">@yield('title', 'Dashboard')</h1>
                     @hasSection('subtitle')
-                        <p class="page-subtitle">@yield('subtitle')</p>
+                        <p class="page-subtitle text-truncate">@yield('subtitle')</p>
                     @endif
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
                     @yield('actions')
+
+                    <div class="dropdown">
+                        <button class="btn btn-light position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                            <i class="bi bi-bell"></i>
+                            @php($notificationCount = ($layoutNotifications['pending_payments'] ?? 0) + ($layoutNotifications['expiring_memberships'] ?? 0))
+                            @if ($notificationCount > 0)
+                                <span class="notification-dot">{{ $notificationCount > 9 ? '9+' : $notificationCount }}</span>
+                            @endif
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end shadow-sm notification-menu">
+                            <div class="px-3 py-2 border-bottom">
+                                <div class="fw-semibold small">Notifications</div>
+                            </div>
+                            <a class="dropdown-item d-flex align-items-start gap-2 py-2"
+                               href="{{ \Illuminate\Support\Facades\Route::has('payments.index') ? route('payments.index') : '#' }}">
+                                <i class="bi bi-credit-card text-warning mt-1"></i>
+                                <span>
+                                    <span class="d-block small fw-semibold">{{ $layoutNotifications['pending_payments'] ?? 0 }} pending payments</span>
+                                    <span class="d-block text-muted small">Review outstanding member balances.</span>
+                                </span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-start gap-2 py-2"
+                               href="{{ \Illuminate\Support\Facades\Route::has('members.index') ? route('members.index') : '#' }}">
+                                <i class="bi bi-hourglass-split text-danger mt-1"></i>
+                                <span>
+                                    <span class="d-block small fw-semibold">{{ $layoutNotifications['expiring_memberships'] ?? 0 }} memberships expiring</span>
+                                    <span class="d-block text-muted small">Expiring within the next 7 days.</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
 
                     <div class="dropdown">
                         <button class="btn btn-light d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -88,6 +73,10 @@
                             <i class="bi bi-chevron-down small"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li class="px-3 py-2 border-bottom">
+                                <div class="small fw-semibold">{{ auth()->user()->name }}</div>
+                                <div class="small text-muted">{{ auth()->user()->role?->name ?? 'No role' }}</div>
+                            </li>
                             <li>
                                 <a class="dropdown-item" href="{{ route('profile.edit') }}">
                                     <i class="bi bi-person me-2"></i>My Profile
@@ -108,6 +97,17 @@
             </header>
 
             <main class="app-content">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb mb-0 small">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                        @hasSection('breadcrumb')
+                            @yield('breadcrumb')
+                        @else
+                            <li class="breadcrumb-item active" aria-current="page">@yield('title', 'Dashboard')</li>
+                        @endif
+                    </ol>
+                </nav>
+
                 @if (session('status'))
                     <div class="alert alert-success alert-dismissible fade show" role="alert">
                         <i class="bi bi-check-circle me-1"></i>{{ session('status') }}
@@ -138,5 +138,7 @@
             </footer>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 </html>
