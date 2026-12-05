@@ -652,6 +652,314 @@ a:hover {
     font-size: 0.85rem;
 }
 
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.8rem;
+}
+
+.profile-tabs {
+    border-bottom: 1px solid var(--gym-border);
+    gap: 0.25rem;
+}
+
+.profile-tabs .nav-link {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--gym-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0;
+}
+
+.profile-tabs .nav-link:hover {
+    color: var(--gym-text);
+}
+
+.profile-tabs .nav-link.active {
+    color: var(--gym-text);
+    border-bottom-color: var(--gym-accent);
+    background: transparent;
+}
+
+.detail-list {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f0f1f4;
+    font-size: 0.88rem;
+}
+
+.detail-row:last-child {
+    border-bottom: 0;
+}
+
+.detail-row span {
+    color: var(--gym-muted);
+}
+
+.detail-row strong {
+    text-align: right;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.summary-box {
+    background-color: #fafbfc;
+    border: 1px solid var(--gym-border);
+    border-radius: var(--gym-radius-sm);
+    padding: 0.9rem 1rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0;
+    font-size: 0.86rem;
+    color: var(--gym-muted);
+}
+
+.summary-row strong {
+    color: var(--gym-text);
+    font-weight: 600;
+}
+
+.summary-row.summary-total {
+    border-top: 1px dashed var(--gym-border);
+    margin-top: 0.4rem;
+    padding-top: 0.55rem;
+    color: var(--gym-text);
+    font-weight: 600;
+}
+
+.summary-row.summary-total strong {
+    font-size: 1.05rem;
+}
+
+.plan-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--gym-shadow);
+}
+
+.plan-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.plan-price {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gym-text);
+    margin-bottom: 0.75rem;
+}
+
+.plan-price-suffix {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gym-muted);
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: #4b5563;
+}
+
+.plan-features i {
+    color: var(--gym-accent-dark);
+    margin-top: 0.1rem;
+}
+
+.plan-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    border-top: 1px solid #f0f1f4;
+    padding-top: 0.85rem;
+    margin-top: auto;
+}
+
+.plan-metric-value {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.plan-metric-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--gym-muted);
+}
+
+.member-card-body {
+    background-color: var(--gym-bg);
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+}
+
+.member-card-page {
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.member-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(16, 24, 40, 0.18);
+    background-color: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.member-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--gym-sidebar-bg);
+    color: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.member-card-brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.member-card-tagline {
+    font-size: 0.7rem;
+    color: #8a8f9c;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.member-card-watermark {
+    font-size: 2.2rem;
+    color: rgba(183, 243, 74, 0.35);
+}
+
+.member-card-content {
+    padding: 1.5rem;
+}
+
+.member-card-photo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background-color: #eceff3;
+    color: #3b3f48;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    overflow: hidden;
+    border: 3px solid var(--gym-accent);
+    flex-shrink: 0;
+}
+
+.member-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-card-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.member-card-code {
+    font-size: 0.8rem;
+    color: var(--gym-muted);
+    letter-spacing: 0.08em;
+}
+
+.member-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 1rem;
+    border-top: 1px solid #f0f1f4;
+    padding-top: 1rem;
+}
+
+.member-card-grid span {
+    display: block;
+}
+
+.member-card-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gym-muted);
+    margin-bottom: 0.15rem;
+}
+
+.member-card-grid strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.member-card-barcode {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--gym-border);
+    text-align: center;
+    overflow: hidden;
+}
+
+.member-card-barcode svg {
+    max-width: 100%;
+    height: auto;
+}
+
+@media print {
+    body {
+        background-color: #fff !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .member-card-body {
+        padding: 0 !important;
+        min-height: auto !important;
+    }
+
+    .member-card {
+        box-shadow: none !important;
+        border-radius: 14px;
+    }
+}
+
 @media (max-width: 991.98px) {
     .auth-shell {
         grid-template-columns: 1fr;

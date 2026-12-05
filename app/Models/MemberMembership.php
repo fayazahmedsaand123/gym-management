@@ -48,11 +48,12 @@ class MemberMembership extends Model
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('status', 'active');
+        return $query->where('status', 'active')
+            ->whereDate('end_date', '>=', today());
     }
 
     public function isActive(): bool
     {
-        return $this->status === 'active' && $this->end_date->isFuture();
+        return $this->status === 'active' && $this->end_date->greaterThanOrEqualTo(today());
     }
 }

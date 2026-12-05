@@ -64,4 +64,19 @@ class Trainer extends Model
     {
         return $query->where('status', 'active');
     }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($term) {
+            $query->where('full_name', 'like', "%{$term}%")
+                ->orWhere('trainer_code', 'like', "%{$term}%")
+                ->orWhere('email', 'like', "%{$term}%")
+                ->orWhere('phone', 'like', "%{$term}%")
+                ->orWhere('specialization', 'like', "%{$term}%");
+        });
+    }
 }

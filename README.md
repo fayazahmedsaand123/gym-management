@@ -109,8 +109,8 @@ The system is being built in phases. Current status:
 - Phase 2: Database, migrations, models - complete
 - Phase 3: Authentication and roles - complete
 - Phase 4: Admin layout and dashboard - complete
-- Phase 5: Members and memberships
-- Phase 6: Trainers and training packages
+- Phase 5: Members and memberships - complete
+- Phase 6: Trainers and training packages - complete
 - Phase 7: Classes and bookings
 - Phase 8: Attendance
 - Phase 9: Payments and expenses

@@ -53,6 +53,7 @@ class Member extends Model
     {
         return $this->hasOne(MemberMembership::class)
             ->where('status', 'active')
+            ->whereDate('end_date', '>=', today())
             ->latestOfMany('end_date');
     }
 

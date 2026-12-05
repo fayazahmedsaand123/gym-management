@@ -1,10 +1,12 @@
 import './bootstrap';
 import 'bootstrap';
 import { Chart, registerables } from 'chart.js';
+import JsBarcode from 'jsbarcode';
 
 Chart.register(...registerables);
 
 window.Chart = Chart;
+window.JsBarcode = JsBarcode;
 
 document.addEventListener('DOMContentLoaded', () => {
     const sidebar = document.querySelector('.app-sidebar');
