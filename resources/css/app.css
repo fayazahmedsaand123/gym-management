@@ -1,0 +1,25 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+    --gym-sidebar-bg: #15171c;
+    --gym-sidebar-muted: #8a8f9c;
+    --gym-bg: #f5f6f8;
+    --gym-card: #ffffff;
+    --gym-accent: #b7f34a;
+    --gym-accent-dark: #2f6b3c;
+    --gym-text: #1c1f26;
+    --gym-muted: #6b7280;
+    --gym-border: #e6e8ec;
+    --gym-radius: 14px;
+    --gym-radius-sm: 10px;
+    --gym-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+    --gym-shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.05);
+}
+
+body {
+    background-color: var(--gym-bg);
+    color: var(--gym-text);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
