@@ -90,12 +90,25 @@ a:hover {
 }
 
 .auth-brand {
+    position: relative;
+    overflow: hidden;
     background-color: var(--gym-sidebar-bg);
+    background-image:
+        linear-gradient(140deg, rgba(12, 15, 20, 0.94) 10%, rgba(18, 31, 22, 0.82) 65%, rgba(12, 15, 20, 0.94) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920');
+    background-size: cover;
+    background-position: center;
     color: #fff;
     padding: 3.5rem 4rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.auth-brand-content,
+.auth-brand-footer {
+    position: relative;
+    z-index: 1;
 }
 
 .auth-brand-logo {
@@ -106,6 +119,23 @@ a:hover {
     font-weight: 700;
     letter-spacing: 0.02em;
     color: #fff;
+}
+
+.brand-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: cover;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.auth-brand-copy {
+    color: #c7cbd4;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    max-width: 430px;
+    margin-top: 1rem;
 }
 
 .brand-mark {
@@ -508,6 +538,11 @@ a:hover {
 
 .dashboard-hero {
     background-color: #fff;
+    background-image:
+        linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.96) 52%, rgba(255, 255, 255, 0.72) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200');
+    background-size: cover;
+    background-position: center right;
     border: 1px solid var(--gym-border);
     border-radius: var(--gym-radius);
     padding: 1.75rem;
@@ -938,6 +973,188 @@ a:hover {
 .member-card-barcode svg {
     max-width: 100%;
     height: auto;
+}
+
+.schedule-board {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(180px, 1fr));
+    gap: 0.85rem;
+    min-width: 1320px;
+}
+
+.schedule-day {
+    background-color: #fafbfc;
+    border: 1px solid var(--gym-border);
+    border-radius: var(--gym-radius);
+    padding: 0.9rem;
+    min-height: 260px;
+}
+
+.schedule-day-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+    color: var(--gym-muted);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid var(--gym-border);
+}
+
+.schedule-item {
+    background-color: #fff;
+    border: 1px solid var(--gym-border);
+    border-radius: var(--gym-radius-sm);
+    padding: 0.75rem;
+    margin-bottom: 0.65rem;
+    box-shadow: var(--gym-shadow-sm);
+}
+
+.schedule-item:last-child {
+    margin-bottom: 0;
+}
+
+.schedule-class-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--gym-text);
+    line-height: 1.25;
+}
+
+.schedule-class-name:hover {
+    color: var(--gym-accent-dark);
+}
+
+.schedule-time {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gym-accent-dark);
+    margin-top: 0.4rem;
+}
+
+.schedule-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.45rem;
+    font-size: 0.74rem;
+    color: var(--gym-muted);
+}
+
+.schedule-empty {
+    font-size: 0.78rem;
+    color: #a3a9b4;
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.media-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #eef1f4;
+    color: #8a909c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.05rem;
+}
+
+.media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-banner {
+    height: 220px;
+    overflow: hidden;
+    background-color: #eef1f4;
+}
+
+.media-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stat-card {
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--gym-shadow);
+}
+
+.stat-card-gradient {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    color: #fff;
+    box-shadow: 0 12px 26px rgba(16, 24, 40, 0.14);
+}
+
+.stat-card-gradient::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -45px;
+    bottom: -55px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.stat-card-gradient .stat-label {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.stat-card-gradient .stat-icon {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+.stat-card-gradient.tone-success {
+    background: linear-gradient(135deg, #2f8f57, #1f6b3d);
+}
+
+.stat-card-gradient.tone-warning {
+    background: linear-gradient(135deg, #d99119, #b46f05);
+}
+
+.stat-card-gradient.tone-primary {
+    background: linear-gradient(135deg, #3478d4, #2257a6);
+}
+
+.stat-card-gradient.tone-info {
+    background: linear-gradient(135deg, #1f9bb5, #14758a);
+}
+
+.stat-card-gradient.tone-purple {
+    background: linear-gradient(135deg, #7c5cd6, #5a3bb0);
+}
+
+.stat-card-gradient.tone-dark {
+    background: linear-gradient(135deg, #2b2f39, #15171c);
+}
+
+.report-filter-card,
+.report-table-card {
+    box-shadow: var(--gym-shadow-sm);
+}
+
+.empty-state {
+    background: linear-gradient(180deg, #fafbfc, #fff);
+    border: 1px dashed var(--gym-border);
+    border-radius: var(--gym-radius-sm);
 }
 
 @media print {

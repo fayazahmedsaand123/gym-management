@@ -15,6 +15,7 @@ class GymClass extends Model
 
     protected $fillable = [
         'name',
+        'image_url',
         'trainer_id',
         'capacity',
         'duration_minutes',
@@ -51,5 +52,19 @@ class GymClass extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($term) {
+            $query->where('name', 'like', "%{$term}%")
+                ->orWhere('class_type', 'like', "%{$term}%")
+                ->orWhere('room', 'like', "%{$term}%")
+                ->orWhere('description', 'like', "%{$term}%");
+        });
     }
 }

@@ -14,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class MemberController extends Controller
@@ -136,7 +137,7 @@ class MemberController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('photo')) {
-            if ($member->photo) {
+            if ($member->photo && ! Str::startsWith($member->photo, ['http://', 'https://'])) {
                 Storage::disk('public')->delete($member->photo);
             }
 

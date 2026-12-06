@@ -266,7 +266,13 @@
                     </div>
                     @forelse ($recentMembers as $member)
                         <div class="list-row">
-                            <span class="avatar-circle">{{ str($member->full_name)->substr(0, 1)->upper() }}</span>
+                            <span class="avatar-circle">
+                                @if ($member->photo_url)
+                                    <img src="{{ $member->photo_url }}" alt="{{ $member->full_name }}">
+                                @else
+                                    {{ str($member->full_name)->substr(0, 1)->upper() }}
+                                @endif
+                            </span>
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-semibold text-truncate">{{ $member->full_name }}</div>
                                 <div class="small text-muted">{{ $member->member_code }} &middot; {{ $member->joining_date->format('d M Y') }}</div>
@@ -321,7 +327,13 @@
                     <h2 class="chart-title mb-3">Today's Class Schedule</h2>
                     @forelse ($todaySchedules as $schedule)
                         <div class="list-row">
-                            <span class="stat-icon stat-icon-sm"><i class="bi bi-calendar-event"></i></span>
+                            <span class="media-thumb">
+                                @if ($schedule->gymClass?->image_url)
+                                    <img src="{{ $schedule->gymClass->image_url }}" alt="{{ $schedule->gymClass->name }}">
+                                @else
+                                    <i class="bi bi-calendar-event"></i>
+                                @endif
+                            </span>
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-semibold text-truncate">{{ $schedule->gymClass?->name ?? 'Class' }}</div>
                                 <div class="small text-muted">{{ $schedule->gymClass?->trainer?->full_name ?? 'No trainer' }}</div>
@@ -344,7 +356,13 @@
                     <h2 class="chart-title mb-3">Expiring Memberships</h2>
                     @forelse ($expiringMemberships as $membership)
                         <div class="list-row">
-                            <span class="stat-icon stat-icon-sm stat-icon-warning"><i class="bi bi-hourglass-split"></i></span>
+                            <span class="avatar-circle">
+                                @if ($membership->member?->photo_url)
+                                    <img src="{{ $membership->member->photo_url }}" alt="{{ $membership->member->full_name }}">
+                                @else
+                                    <i class="bi bi-hourglass-split"></i>
+                                @endif
+                            </span>
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-semibold text-truncate">{{ $membership->member?->full_name ?? 'Member' }}</div>
                                 <div class="small text-muted">{{ $membership->plan?->name ?? 'Plan' }}</div>
@@ -367,7 +385,13 @@
                     <h2 class="chart-title mb-3">Pending Payments</h2>
                     @forelse ($pendingPaymentsList as $payment)
                         <div class="list-row">
-                            <span class="stat-icon stat-icon-sm stat-icon-danger"><i class="bi bi-exclamation-circle"></i></span>
+                            <span class="avatar-circle">
+                                @if ($payment->member?->photo_url)
+                                    <img src="{{ $payment->member->photo_url }}" alt="{{ $payment->member->full_name }}">
+                                @else
+                                    <i class="bi bi-exclamation-circle"></i>
+                                @endif
+                            </span>
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-semibold text-truncate">{{ $payment->member?->full_name ?? 'Deleted member' }}</div>
                                 <div class="small text-muted">

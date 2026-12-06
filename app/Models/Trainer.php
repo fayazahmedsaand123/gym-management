@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Trainer extends Model
 {
@@ -58,6 +59,17 @@ class Trainer extends Model
     public function attendance(): HasMany
     {
         return $this->hasMany(Attendance::class);
+    }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (! $this->photo) {
+            return null;
+        }
+
+        return Str::startsWith($this->photo, ['http://', 'https://'])
+            ? $this->photo
+            : asset('storage/'.$this->photo);
     }
 
     public function scopeActive(Builder $query): Builder

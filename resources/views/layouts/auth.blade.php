@@ -10,14 +10,19 @@
 <body class="auth-body">
     <div class="auth-shell">
         <aside class="auth-brand">
-            <div>
+            <div class="auth-brand-content">
                 <div class="auth-brand-logo">
-                    <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
-                    <span>GYM<span style="color: var(--gym-accent);">CORE</span></span>
+                    @if ($brandLogoUrl ?? null)
+                        <img src="{{ $brandLogoUrl }}" alt="{{ config('gym.name') }}" class="brand-logo-img">
+                    @else
+                        <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
+                    @endif
+                    <span>{{ config('gym.name') }}</span>
                 </div>
 
                 <div class="mt-5 pt-4">
                     <h2 class="auth-headline">Run your gym like a <span>premium business.</span></h2>
+                    <p class="auth-brand-copy">Everything you need to manage members, revenue, classes and your team from one beautiful dashboard.</p>
                     <ul class="auth-features mt-4">
                         <li><i class="bi bi-check-circle-fill"></i> Members, memberships and renewals</li>
                         <li><i class="bi bi-check-circle-fill"></i> Attendance, classes and bookings</li>

@@ -117,8 +117,11 @@
         @error('photo')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
-        @if ($member?->photo)
-            <div class="small text-muted mt-1">Leave blank to keep the current photo.</div>
+        @if ($member?->photo_url)
+            <div class="d-flex align-items-center gap-2 mt-2">
+                <span class="avatar-circle"><img src="{{ $member->photo_url }}" alt="{{ $member->full_name }}"></span>
+                <span class="small text-muted">Leave blank to keep the current photo.</span>
+            </div>
         @endif
     </div>
 

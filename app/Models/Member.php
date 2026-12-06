@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Member extends Model
 {
@@ -90,6 +91,17 @@ class Member extends Model
     public function lockerAssignments(): HasMany
     {
         return $this->hasMany(LockerAssignment::class);
+    }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (! $this->photo) {
+            return null;
+        }
+
+        return Str::startsWith($this->photo, ['http://', 'https://'])
+            ? $this->photo
+            : asset('storage/'.$this->photo);
     }
 
     public function scopeActive(Builder $query): Builder

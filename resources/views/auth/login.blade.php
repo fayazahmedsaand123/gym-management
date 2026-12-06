@@ -5,8 +5,12 @@
 @section('content')
     <div class="d-lg-none mb-4">
         <div class="auth-brand-logo" style="color: var(--gym-text);">
-            <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
-            <span>GYM<span style="color: var(--gym-accent-dark);">CORE</span></span>
+            @if ($brandLogoUrl ?? null)
+                <img src="{{ $brandLogoUrl }}" alt="{{ config('gym.name') }}" class="brand-logo-img">
+            @else
+                <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
+            @endif
+            <span>{{ config('gym.name') }}</span>
         </div>
     </div>
 

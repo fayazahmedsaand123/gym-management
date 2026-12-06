@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -57,5 +58,39 @@ class BodyMeasurement extends Model
     public function recorder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recorded_by');
+    }
+
+    public function bmiCategory(): ?string
+    {
+        if ($this->bmi === null) {
+            return null;
+        }
+
+        $bmi = (float) $this->bmi;
+
+        return match (true) {
+            $bmi < 18.5 => 'Underweight',
+            $bmi < 25 => 'Normal',
+            $bmi < 30 => 'Overweight',
+            default => 'Obese',
+        };
+    }
+
+    public function scopeBetweenDates(Builder $query, string $from, string $to): Builder
+    {
+        return $query->whereBetween('measurement_date', [$from, $to]);
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->whereHas('member', function (Builder $query) use ($term) {
+            $query->where('full_name', 'like', "%{$term}%")
+                ->orWhere('member_code', 'like', "%{$term}%")
+                ->orWhere('phone', 'like', "%{$term}%");
+        });
     }
 }

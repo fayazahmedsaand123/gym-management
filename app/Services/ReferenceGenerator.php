@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\Equipment;
 use App\Models\Expense;
 use App\Models\Member;
 use App\Models\Payment;
+use App\Models\Staff;
 use App\Models\Trainer;
 use Illuminate\Support\Str;
 
@@ -25,9 +27,19 @@ class ReferenceGenerator
         return self::next(Trainer::class, 'trainer_code', config('gym.trainer_prefix', 'TRN'));
     }
 
+    public static function staffCode(): string
+    {
+        return self::next(Staff::class, 'staff_code', 'STF');
+    }
+
     public static function expenseCode(): string
     {
         return self::next(Expense::class, 'expense_code', 'EXP');
+    }
+
+    public static function equipmentCode(): string
+    {
+        return self::next(Equipment::class, 'equipment_code', 'EQP');
     }
 
     private static function next(string $model, string $column, string $prefix, int $padding = 5): string

@@ -11,11 +11,27 @@ class Equipment extends Model
 {
     use SoftDeletes;
 
+    public const CONDITIONS = [
+        'new' => 'New',
+        'good' => 'Good',
+        'fair' => 'Fair',
+        'poor' => 'Poor',
+        'out_of_order' => 'Out of order',
+    ];
+
+    public const STATUSES = [
+        'available' => 'Available',
+        'in_use' => 'In use',
+        'maintenance' => 'Maintenance',
+        'retired' => 'Retired',
+    ];
+
     protected $table = 'equipment';
 
     protected $fillable = [
         'equipment_code',
         'name',
+        'image_url',
         'category',
         'brand',
         'purchase_date',
@@ -48,5 +64,20 @@ class Equipment extends Model
     {
         return $query->whereNotNull('next_maintenance_date')
             ->whereDate('next_maintenance_date', '<=', now()->addDays(7));
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($term) {
+            $query->where('equipment_code', 'like', "%{$term}%")
+                ->orWhere('name', 'like', "%{$term}%")
+                ->orWhere('category', 'like', "%{$term}%")
+                ->orWhere('brand', 'like', "%{$term}%")
+                ->orWhere('location', 'like', "%{$term}%");
+        });
     }
 }

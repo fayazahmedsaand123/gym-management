@@ -12,6 +12,12 @@ class DietPlan extends Model
 {
     use SoftDeletes;
 
+    public const STATUSES = [
+        'active' => 'Active',
+        'completed' => 'Completed',
+        'cancelled' => 'Cancelled',
+    ];
+
     protected $fillable = [
         'name',
         'member_id',
@@ -57,5 +63,25 @@ class DietPlan extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active');
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($term) {
+            $query->where('name', 'like', "%{$term}%")
+                ->orWhere('goal', 'like', "%{$term}%")
+                ->orWhereHas('member', function (Builder $query) use ($term) {
+                    $query->where('full_name', 'like', "%{$term}%")
+                        ->orWhere('member_code', 'like', "%{$term}%")
+                        ->orWhere('phone', 'like', "%{$term}%");
+                })
+                ->orWhereHas('trainer', function (Builder $query) use ($term) {
+                    $query->where('full_name', 'like', "%{$term}%");
+                });
+        });
     }
 }

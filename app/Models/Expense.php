@@ -11,6 +11,14 @@ class Expense extends Model
 {
     use SoftDeletes;
 
+    public const METHODS = [
+        'cash' => 'Cash',
+        'bank_transfer' => 'Bank transfer',
+        'card' => 'Card',
+        'jazzcash' => 'JazzCash',
+        'easypaisa' => 'EasyPaisa',
+    ];
+
     protected $fillable = [
         'expense_code',
         'expense_category_id',
@@ -44,5 +52,19 @@ class Expense extends Model
     public function scopeBetweenDates(Builder $query, string $from, string $to): Builder
     {
         return $query->whereBetween('expense_date', [$from, $to]);
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($term) {
+            $query->where('expense_code', 'like', "%{$term}%")
+                ->orWhere('title', 'like', "%{$term}%")
+                ->orWhere('description', 'like', "%{$term}%")
+                ->orWhereHas('category', fn (Builder $query) => $query->where('name', 'like', "%{$term}%"));
+        });
     }
 }

@@ -108,8 +108,11 @@
         @error('photo')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
-        @if ($trainer?->photo)
-            <div class="small text-muted mt-1">Leave blank to keep the current photo.</div>
+        @if ($trainer?->photo_url)
+            <div class="d-flex align-items-center gap-2 mt-2">
+                <span class="avatar-circle"><img src="{{ $trainer->photo_url }}" alt="{{ $trainer->full_name }}"></span>
+                <span class="small text-muted">Leave blank to keep the current photo.</span>
+            </div>
         @endif
     </div>
 

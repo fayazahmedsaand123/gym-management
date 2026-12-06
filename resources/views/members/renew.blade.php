@@ -22,8 +22,8 @@
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <span class="avatar-circle profile-avatar">
-                            @if ($member->photo)
-                                <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->full_name }}">
+                            @if ($member->photo_url)
+                                <img src="{{ $member->photo_url }}" alt="{{ $member->full_name }}">
                             @else
                                 {{ str($member->full_name)->substr(0, 1)->upper() }}
                             @endif

@@ -10,6 +10,7 @@ use App\Services\ReferenceGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class TrainerController extends Controller
@@ -89,7 +90,7 @@ class TrainerController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('photo')) {
-            if ($trainer->photo) {
+            if ($trainer->photo && ! Str::startsWith($trainer->photo, ['http://', 'https://'])) {
                 Storage::disk('public')->delete($trainer->photo);
             }
 

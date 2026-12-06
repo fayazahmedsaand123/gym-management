@@ -1,7 +1,11 @@
 <aside class="app-sidebar">
     <a href="{{ route('dashboard') }}" class="brand">
-        <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
-        <span>GYM<span style="color: var(--gym-accent);">CORE</span></span>
+        @if ($brandLogoUrl ?? null)
+            <img src="{{ $brandLogoUrl }}" alt="{{ config('gym.name') }}" class="brand-logo-img">
+        @else
+            <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>
+        @endif
+        <span class="brand-text">{{ config('gym.name') }}</span>
     </a>
 
     <ul class="sidebar-nav">

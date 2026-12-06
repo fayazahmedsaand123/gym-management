@@ -12,6 +12,13 @@ class Locker extends Model
 {
     use SoftDeletes;
 
+    public const STATUSES = [
+        'available' => 'Available',
+        'occupied' => 'Occupied',
+        'reserved' => 'Reserved',
+        'maintenance' => 'Maintenance',
+    ];
+
     protected $fillable = [
         'locker_number',
         'location',
@@ -40,5 +47,21 @@ class Locker extends Model
     public function scopeAvailable(Builder $query): Builder
     {
         return $query->where('status', 'available');
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($term) {
+            $query->where('locker_number', 'like', "%{$term}%")
+                ->orWhere('location', 'like', "%{$term}%")
+                ->orWhereHas('assignments.member', function (Builder $query) use ($term) {
+                    $query->where('full_name', 'like', "%{$term}%")
+                        ->orWhere('member_code', 'like', "%{$term}%");
+                });
+        });
     }
 }

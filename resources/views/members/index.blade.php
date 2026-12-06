@@ -78,8 +78,8 @@
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="avatar-circle">
-                                            @if ($member->photo)
-                                                <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->full_name }}">
+                                            @if ($member->photo_url)
+                                                <img src="{{ $member->photo_url }}" alt="{{ $member->full_name }}">
                                             @else
                                                 {{ str($member->full_name)->substr(0, 1)->upper() }}
                                             @endif
