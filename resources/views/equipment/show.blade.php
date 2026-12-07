@@ -28,11 +28,9 @@
 
 @section('content')
     <div class="card mb-3 overflow-hidden">
-        @if ($equipment->image_url)
-            <div class="media-banner">
-                <img src="{{ $equipment->image_url }}" alt="{{ $equipment->name }}">
-            </div>
-        @endif
+        <div class="media-banner">
+            <img src="{{ $equipment->image_url ?: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400' }}" alt="{{ $equipment->name }}">
+        </div>
         <div class="card-body p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
                 <div>

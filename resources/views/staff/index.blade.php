@@ -16,6 +16,13 @@
 @endsection
 
 @section('content')
+    <x-module-hero
+        image="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1400"
+        eyebrow="Club operations"
+        title="The team behind the club."
+        text="Payroll, attendance and account access for every staff member."
+    />
+
     <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
         <div class="col">
             <div class="stat-card">

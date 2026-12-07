@@ -17,10 +17,11 @@
 @endsection
 
 @section('content')
-    <div class="card mb-3">
+    <div class="card mb-3 overflow-hidden">
+        <div class="profile-cover" style="background-image: url('{{ $trainer->photo_url ?: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1400' }}')"></div>
         <div class="card-body p-4">
             <div class="d-flex flex-wrap align-items-center gap-3">
-                <span class="avatar-circle profile-avatar">
+                <span class="avatar-circle profile-avatar profile-avatar-raised">
                     @if ($trainer->photo_url)
                         <img src="{{ $trainer->photo_url }}" alt="{{ $trainer->full_name }}">
                     @else

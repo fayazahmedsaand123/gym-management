@@ -16,6 +16,13 @@
 @endsection
 
 @section('content')
+    <x-module-hero
+        image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400"
+        eyebrow="Member community"
+        title="Your community, in one place."
+        text="Profiles, plans, renewals and relationships that keep members coming back."
+    />
+
     <div class="card">
         <div class="card-body p-4">
             <form method="GET" action="{{ route('members.index') }}" class="row g-2 align-items-end mb-4">

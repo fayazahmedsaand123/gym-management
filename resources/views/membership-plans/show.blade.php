@@ -17,7 +17,10 @@
 @endsection
 
 @section('content')
-    <div class="card mb-3">
+    <div class="card mb-3 overflow-hidden">
+        <div class="media-banner" style="height: 180px;">
+            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1400" alt="{{ $plan->name }}">
+        </div>
         <div class="card-body p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
                 <div>

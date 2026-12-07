@@ -23,11 +23,9 @@
 
 @section('content')
     <div class="card mb-3 overflow-hidden">
-        @if ($gymClass->image_url)
-            <div class="media-banner">
-                <img src="{{ $gymClass->image_url }}" alt="{{ $gymClass->name }}">
-            </div>
-        @endif
+        <div class="media-banner">
+            <img src="{{ $gymClass->image_url ?: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1400' }}" alt="{{ $gymClass->name }}">
+        </div>
         <div class="card-body p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
                 <div>

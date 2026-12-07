@@ -30,11 +30,12 @@
                     @yield('actions')
 
                     <div class="dropdown">
-                        <button class="btn btn-light position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                        @php($notificationCount = ($layoutNotifications['pending_payments'] ?? 0) + ($layoutNotifications['expiring_memberships'] ?? 0))
+                        <button class="btn btn-light position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications"
+                                data-notification-trigger data-notification-count="{{ $notificationCount }}">
                             <i class="bi bi-bell"></i>
-                            @php($notificationCount = ($layoutNotifications['pending_payments'] ?? 0) + ($layoutNotifications['expiring_memberships'] ?? 0))
                             @if ($notificationCount > 0)
-                                <span class="notification-dot">{{ $notificationCount > 9 ? '9+' : $notificationCount }}</span>
+                                <span class="notification-dot" data-notification-dot>{{ $notificationCount > 9 ? '9+' : $notificationCount }}</span>
                             @endif
                         </button>
                         <div class="dropdown-menu dropdown-menu-end shadow-sm notification-menu">

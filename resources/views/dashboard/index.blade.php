@@ -11,9 +11,9 @@
     <div class="dashboard-hero mb-4">
         <div class="row g-4 align-items-center">
             <div class="col-xl-7">
-                <div class="hero-eyebrow">{{ now()->format('l, d F Y') }}</div>
-                <h2 class="hero-title">Welcome back, {{ str(auth()->user()->name)->explode(' ')->first() }}</h2>
-                <p class="hero-text mb-3">Here is what is happening across your gym today.</p>
+                <div class="hero-eyebrow">{{ now()->format('l, d F Y') }} &middot; {{ config('gym.name') }}</div>
+                <h2 class="hero-title">Train hard. <span>Manage smarter.</span></h2>
+                <p class="hero-text mb-3">Welcome back, {{ str(auth()->user()->name)->explode(' ')->first() }}. Here is what is happening across your gym today.</p>
 
                 <div class="d-flex flex-wrap gap-2">
                     @if (\Illuminate\Support\Facades\Route::has('members.create'))
@@ -185,6 +185,101 @@
                 <div class="stat-label">Total Expenses</div>
             </div>
         </div>
+    </div>
+
+    @can('permission', 'classes.view')
+        @php($featuredSchedules = $todaySchedules->filter(fn ($schedule) => $schedule->gymClass)->take(3))
+        @if ($featuredSchedules->isNotEmpty())
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                <div>
+                    <div class="hero-eyebrow mb-1">Today at the club</div>
+                    <h2 class="chart-title mb-1">Featured training</h2>
+                    <p class="chart-subtitle mb-0">High-energy sessions happening today.</p>
+                </div>
+                <a href="{{ route('classes.schedule') }}" class="btn btn-light btn-sm">
+                    Full schedule <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+            <div class="row g-4 mb-4">
+                @foreach ($featuredSchedules as $schedule)
+                    <div class="col-md-4">
+                        <a href="{{ route('classes.show', $schedule->gymClass) }}" class="gym-feature-card"
+                           style="background-image: url('{{ $schedule->gymClass->image_url ?: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800' }}')">
+                            <div class="gym-feature-body">
+                                <span class="gym-feature-eyebrow">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                    Today &middot; {{ \Carbon\Carbon::parse($schedule->start_time)->format('h:i A') }}
+                                </span>
+                                <h3 class="gym-feature-title">{{ $schedule->gymClass->name }}</h3>
+                                <div class="gym-feature-meta">
+                                    {{ $schedule->gymClass->trainer?->full_name ?? 'Coach assigned soon' }}
+                                    @if ($schedule->gymClass->room)
+                                        &middot; {{ $schedule->gymClass->room }}
+                                    @endif
+                                </div>
+                                <span class="gym-feature-link">View class <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    @endcan
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <div class="hero-eyebrow mb-1">Inside GYMCORE</div>
+            <h2 class="chart-title mb-1">Explore the club</h2>
+            <p class="chart-subtitle mb-0">Everything members need to train, recover and stay consistent.</p>
+        </div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
+        @can('permission', 'equipment.view')
+            <div class="col">
+                <a href="{{ route('equipment.index') }}" class="gym-service-card"
+                   style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600')">
+                    <div class="gym-service-body">
+                        <div class="gym-service-title">Strength floor</div>
+                        <div class="gym-service-caption">Premium equipment</div>
+                    </div>
+                </a>
+            </div>
+        @endcan
+        @can('permission', 'classes.view')
+            <div class="col">
+                <a href="{{ route('classes.index') }}" class="gym-service-card"
+                   style="background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600')">
+                    <div class="gym-service-body">
+                        <div class="gym-service-title">Group energy</div>
+                        <div class="gym-service-caption">Classes every day</div>
+                    </div>
+                </a>
+            </div>
+        @endcan
+        @can('permission', 'trainers.view')
+            <div class="col">
+                <a href="{{ route('trainers.index') }}" class="gym-service-card"
+                   style="background-image: url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600')">
+                    <div class="gym-service-body">
+                        <div class="gym-service-title">Expert coaching</div>
+                        <div class="gym-service-caption">Train with purpose</div>
+                    </div>
+                </a>
+            </div>
+        @endcan
+        @can('permission', 'classes.view')
+            <div class="col">
+                <a href="{{ route('classes.schedule') }}" class="gym-service-card"
+                   style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600')">
+                    <div class="gym-service-body">
+                        <div class="gym-service-title">Recovery &amp; mobility</div>
+                        <div class="gym-service-caption">Move better, recover faster</div>
+                    </div>
+                </a>
+            </div>
+        @endcan
     </div>
 
     <div class="row g-4 mb-4">

@@ -28,10 +28,11 @@
 @endsection
 
 @section('content')
-    <div class="card mb-3">
+    <div class="card mb-3 overflow-hidden">
+        <div class="profile-cover" style="background-image: url('{{ $member->photo_url ?: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400' }}')"></div>
         <div class="card-body p-4">
             <div class="d-flex flex-wrap align-items-center gap-3">
-                <span class="avatar-circle profile-avatar">
+                <span class="avatar-circle profile-avatar profile-avatar-raised">
                     @if ($member->photo_url)
                         <img src="{{ $member->photo_url }}" alt="{{ $member->full_name }}">
                     @else

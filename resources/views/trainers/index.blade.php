@@ -16,6 +16,13 @@
 @endsection
 
 @section('content')
+    <x-module-hero
+        image="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1400"
+        eyebrow="Coaching team"
+        title="Expert coaching, stronger results."
+        text="Meet the trainers and packages powering member progress every day."
+    />
+
     <div class="card">
         <div class="card-body p-4">
             <form method="GET" action="{{ route('trainers.index') }}" class="row g-2 align-items-end mb-4">

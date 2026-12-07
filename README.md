@@ -14,7 +14,7 @@ A premium, database-driven gym management application built with Laravel 12, Boo
 ## Features
 
 - Database-driven dashboard with revenue, membership, attendance and expense metrics
-- Members, memberships, renewals, trainers, training packages and body measurements
+- Members, memberships, renewals, trainers, staff, training packages and body measurements
 - Classes, weekly schedules and bookings with waitlist support
 - Attendance, payments, expenses, equipment, lockers, diet plans and users
 - Revenue, member, attendance and expense reports with date filtering
@@ -68,7 +68,7 @@ npm run build
 php artisan db:seed
 ```
 
-For a clean install with demo data, you can use `php artisan migrate:fresh --seed`. The demo seeder adds 20 members, 5 trainers, 3 membership plans, 10 classes, 30 attendance records, 15 payments, 10 expenses, 5 equipment items and 8 lockers.
+For a clean install with demo data, you can use `php artisan migrate:fresh --seed`. The demo seeder adds 20 members, 5 trainers, 4 staff members, 3 membership plans, 10 classes, 30 attendance records, 15 payments, 10 expenses, 5 equipment items and 8 lockers.
 
 8. Link storage for uploaded files:
 
@@ -130,7 +130,7 @@ The system is being built in phases. Current status:
 - Phase 9: Payments and expenses - complete
 - Phase 10: Equipment and lockers - complete
 - Phase 11: Diet plans and body measurements - complete
-- Phase 12: Staff management - pending
+- Phase 12: Staff management - complete
 - Phase 13: Reports and settings - complete
 - Phase 14: Interactive dashboard and UI polish - complete
 - Phase 15: Testing and documentation - complete

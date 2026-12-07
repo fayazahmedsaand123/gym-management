@@ -14,6 +14,7 @@ use App\Models\Member;
 use App\Models\MemberMembership;
 use App\Models\MembershipPlan;
 use App\Models\Payment;
+use App\Models\Staff;
 use App\Models\Trainer;
 use App\Models\User;
 use Carbon\Carbon;
@@ -46,6 +47,7 @@ class DemoDataSeeder extends Seeder
     {
         $plans = $this->seedPlans();
         $trainers = $this->seedTrainers();
+        $this->seedStaff();
         $members = $this->seedMembers($plans);
         $this->seedClasses($trainers);
         $this->seedAttendance($members, $trainers);
@@ -100,6 +102,28 @@ class DemoDataSeeder extends Seeder
         }
 
         return $trainers;
+    }
+
+    private function seedStaff(): void
+    {
+        $adminId = User::where('email', 'admin@gym.test')->value('id');
+
+        $definitions = [
+            ['staff_code' => 'STF-1001', 'name' => 'Nadia Kamran', 'email' => 'nadia@gymcore.test', 'phone' => '0304 4004001', 'designation' => 'Operations Manager', 'salary' => 75000, 'user_id' => $adminId],
+            ['staff_code' => 'STF-1002', 'name' => 'Kashif Mehmood', 'email' => 'kashif@gymcore.test', 'phone' => '0304 4004002', 'designation' => 'Front Desk Executive', 'salary' => 45000, 'user_id' => null],
+            ['staff_code' => 'STF-1003', 'name' => 'Sobia Aslam', 'email' => 'sobia@gymcore.test', 'phone' => '0304 4004003', 'designation' => 'Housekeeping Supervisor', 'salary' => 38000, 'user_id' => null],
+            ['staff_code' => 'STF-1004', 'name' => 'Tariq Jameel', 'email' => 'tariq@gymcore.test', 'phone' => '0304 4004004', 'designation' => 'Maintenance Technician', 'salary' => 42000, 'user_id' => null],
+        ];
+
+        foreach ($definitions as $index => $definition) {
+            Staff::updateOrCreate(
+                ['staff_code' => $definition['staff_code']],
+                $definition + [
+                    'joining_date' => now()->subMonths(5 + $index)->startOfMonth()->toDateString(),
+                    'status' => 'active',
+                ]
+            );
+        }
     }
 
     private function seedMembers(array $plans): array

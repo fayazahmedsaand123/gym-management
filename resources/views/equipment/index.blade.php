@@ -19,6 +19,13 @@
 @endsection
 
 @section('content')
+    <x-module-hero
+        image="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400"
+        eyebrow="Strength floor"
+        title="Keep every machine ready."
+        text="Track condition, maintenance and availability across the club."
+    />
+
     <div class="row g-3 mb-3">
         <div class="col-6 col-xl-3">
             <div class="stat-card">

@@ -16,6 +16,13 @@
 @endsection
 
 @section('content')
+    <x-module-hero
+        image="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1400"
+        eyebrow="Membership growth"
+        title="Plans built to fit every goal."
+        text="Pricing, benefits and revenue at a glance."
+    />
+
     <div class="row g-3">
         @forelse ($plans as $plan)
             <div class="col-12 col-md-6 col-xxl-4">

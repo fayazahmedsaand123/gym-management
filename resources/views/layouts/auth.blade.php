@@ -37,8 +37,17 @@
         </aside>
 
         <main class="auth-main">
-            <div class="auth-card">
-                @yield('content')
+            <div class="auth-main-inner">
+                <div class="auth-mobile-visual d-lg-none">
+                    <div>
+                        <div class="hero-eyebrow mb-1">{{ config('gym.name') }}</div>
+                        <div class="auth-mobile-visual-title">Train hard. <span>Manage smarter.</span></div>
+                    </div>
+                </div>
+
+                <div class="auth-card">
+                    @yield('content')
+                </div>
             </div>
         </main>
     </div>

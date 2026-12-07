@@ -19,6 +19,13 @@
 @endsection
 
 @section('content')
+    <x-module-hero
+        image="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1400"
+        eyebrow="Studio energy"
+        title="Every class, one clear schedule."
+        text="Group sessions, capacity and bookings without the clipboard chaos."
+    />
+
     <div class="card">
         <div class="card-body p-4">
             <form method="GET" action="{{ route('classes.index') }}" class="row g-2 align-items-end mb-4">
